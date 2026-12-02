@@ -13,8 +13,9 @@ There is also a `cpython` environment (currently unused) for development version
 `gh` is not installed.  Don't attempt to write to github.  You don't have permissions to perform `git fetch` - ask me if this is needed.
 
 # Code reviews
+
 Building pytorch is slow - be careful not to make changes to C/C++ files unless necessary.  When doing code reviews, prefer cherry picking changes vs checking out commits (which are often on a different base commit, and would need a rebuild)
 
 # Other
 
-Don't try to run linters unless explicitly asked to.
+Run linters using the spin command(s).  spin is not available in the cpython env - in that case don't try to run linters.
