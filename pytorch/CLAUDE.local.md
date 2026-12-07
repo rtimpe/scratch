@@ -10,7 +10,7 @@ Development environments are managed by pixi, and are defined in `~/git/torch-bu
 
 There is also a `cpython` environment (currently unused) for development versions of cpython.  Use the `~/git/cpython` directory to read cpython source code, but do not make changes.
 
-`gh` is not installed.  Don't attempt to write to github.  You don't have permissions to perform `git fetch` - ask me if this is needed.
+`gh` is not installed.  Don't attempt to write to github.  You don't have access to ssh keys for github - use https endpoints for fetch if needed.
 
 # Code reviews
 
