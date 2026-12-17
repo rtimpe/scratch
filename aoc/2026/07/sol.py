@@ -1,5 +1,10 @@
 from collections import namedtuple
+import itertools
 
+from z3 import *
+import networkx as nx
+import matplotlib
+import matplotlib.pyplot as plt
 import numpy as np
 
 absolute = namedtuple('absolute', ['name', 'pos'])
@@ -24,7 +29,7 @@ def parse(file_name):
     return insts
 
 def p1():
-    insts = parse('in.txt')
+    insts = parse('test.txt')
 
     # find colinear relations
     for i, a in enumerate(insts):
@@ -70,11 +75,52 @@ def p1():
 
 
     print(locs['SHOVEL'])
-    # print(locs['JQ'])
-    print(locs['TKVK'])
+    return locs
+
+def p2():
+    insts = parse('in.txt')
+
+    G = nx.Graph()
+    for i in insts:
+        if isinstance(i, absolute):
+            G.add_node(i.name)
+        if isinstance(i, relative):
+            G.add_node(i.name)
+            G.add_node(i.p)
+            G.add_edge(i.name, i.p)
+        if isinstance(i, between):
+            G.add_node(i.name)
+            G.add_node(i.a)
+            G.add_node(i.b)
+            G.add_edge(i.name, i.a)
+            G.add_edge(i.name, i.b)
+
+    s = Solver()
+    for ind, i in enumerate(insts):
+        if isinstance(i, absolute):
+            x = RealVector(i.name, 2)
+            s.add(x[0] == i.pos[0])
+            s.add(x[1] == i.pos[1])
+        if isinstance(i, relative):
+            x = RealVector(i.name, 2)
+            y = RealVector(i.p, 2)
+            s.add(y[0] + i.v[0] == x[0])
+            s.add(y[1] + i.v[1] == x[1])
+        if isinstance(i, between):
+            a = RealVector(i.a, 2)
+            b = RealVector(i.name, 2)
+            c = RealVector(i.b, 2)
+            s.add(2 * b[0] - a[0] - c[0] == 0)
+            s.add(2 * b[1] - a[1] - c[1] == 0)
+    s.check()
+    m = s.model()
+    for d in m.decls():
+        if d.name().startswith("X_") or d.name().startswith("JQ_") or d.name().startswith("TKVK_"):
+            print ("%s = %s" % (d.name(), m[d]))
 
 def main():
-    p1()
+    # p1()
+    p2()
 
 if __name__ == '__main__':
     main()
