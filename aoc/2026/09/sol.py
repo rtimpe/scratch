@@ -183,31 +183,25 @@ def p2():
     board = fill(board)
     full_len = find_full_path_len(board)
 
-    # print_board(board)
-    # pos, guesses = find_guesses(board)
-    # old_board = copy.deepcopy(board)
-    # cur_guess = guesses.pop()
-    # board[pos[0]][pos[1]] = cur_guess
-    # all_guesses = [(old_board, pos, guesses)]
+    local_found = 0
+    for _ in range(2):
+        for i in range(len(board)):
+            for j in range(len(board[i])):
+                # print(f'{i}, {j}')
+                if board[i][j] == '.':
+                    guesses = get_valid_guesses(board, (i, j))
+                    correct = []
+                    for guess in guesses:
+                        local_board = copy.deepcopy(board)
+                        local_board[i][j] = guess
+                        fill(local_board)
+                        if circuit_is_valid(local_board, (i,j), full_len):
+                            correct.append(local_board)
 
-    # while True:
-    #     fill(board)
-    #     if not circuit_is_valid(board, pos, full_len):
-    #         board, pos, guesses = all_guesses.pop()
-    #         if guesses:
-    #             old_board = copy.deepcopy(board)
-    #             cur_guess = guesses.pop()
-    #             board[pos[0]][pos[1]] = cur_guess
-    #             all_guesses.append((old_board, pos, guesses))
-    #             continue
-    #         else:
-    #             # board, pos, guesses = all_guesses.pop()
-    #             continue
-    #     if board_full(board):
-    #         break
-
-    # print_board(new_board)
-    # print(circuit_is_valid(board, pos, full_len))
+                    if len(correct) == 1:
+                        local_found += 1
+                        board = correct.pop()
+        print(local_found)
     board = explore(board, full_len)
     print_board(board)
     cost = get_cost(board)
